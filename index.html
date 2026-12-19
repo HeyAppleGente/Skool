@@ -68,10 +68,27 @@
   .contacto small { display:block; margin-bottom:3px; color:#b8cdbd; font-size:.7rem; font-weight:750; letter-spacing:.07em; text-transform:uppercase; }
   .contacto a { color:#f6f5ec; font-size:.84rem; font-weight:650; text-decoration:none; overflow-wrap:anywhere; }
   .contacto a:hover { color:var(--lima); text-decoration:underline; }
+  .credencial { display:inline-flex; align-items:center; gap:9px; margin-top:18px; padding:9px 13px; border:1px solid #d4e6a066; border-radius:999px; color:#e8edd8; font-size:.78rem; font-weight:700; }
+  .credencial:before { content:"30+"; display:grid; place-items:center; width:30px; height:30px; border-radius:50%; background:var(--lima); color:var(--verde); font-size:.7rem; }
+  .situaciones { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin-top:26px; }
+  .situaciones article { padding:23px; border:1px solid #385247; border-radius:17px; background:#172923; }
+  .situaciones h3 { color:#edf0e5; font-size:.98rem; }
+  .situaciones p { margin-top:8px; color:#b9c8bd; font-size:.86rem; }
+  .ruta { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; margin-top:22px; padding:0; list-style:none; }
+  .ruta li { padding-top:17px; border-top:1px solid #59715e; }
+  .ruta b { color:var(--lima); font:500 1.5rem Georgia,serif; }
+  .ruta h3 { margin-top:12px; color:#edf0e5; font-size:.95rem; }
+  .ruta p { margin-top:6px; color:#b9c8bd; font-size:.83rem; }
+  .guia { display:grid; grid-template-columns:.8fr 1.2fr; gap:34px; align-items:center; margin-top:28px; padding:34px; border:1px solid #7d8656; border-radius:24px; background:linear-gradient(125deg,#354333,#26362b); }
+  .guia h2 { color:#f1f0e7; }
+  .guia p { margin-top:10px; color:#d1d8c6; font-size:.9rem; }
+  .guia-lista { display:grid; grid-template-columns:1fr 1fr; gap:9px; padding:0; list-style:none; }
+  .guia-lista li { padding:12px 13px; border:1px solid #ffffff24; border-radius:12px; background:#ffffff0a; color:#edf0e5; font-size:.82rem; }
+  .guia-lista li:before { content:"✓"; margin-right:8px; color:var(--lima); font-weight:800; }
   a:focus-visible { outline:3px solid #9acb81; outline-offset:4px; }
   footer { padding:26px 8px 0; color:#93a49a; text-align:center; font-size:.78rem; }
-  @media(max-width:760px) { body{padding:0 14px 32px}.hero{grid-template-columns:1fr;padding:46px 8%;gap:30px}.hero-sello{width:130px;justify-self:start}.hero-sello strong{font-size:3rem}.hero-sello span{font-size:.56rem}.intro{grid-template-columns:1fr;gap:16px;padding:48px 2% 24px}.bloque{padding:25px 20px}.lista-servicios{grid-template-columns:repeat(2,1fr)}.lista-servicios article{min-height:175px}.valores{grid-template-columns:repeat(2,1fr)}.contacto-panel{grid-template-columns:1fr;padding:28px 22px}.contacto{grid-template-columns:1fr 1fr} }
-  @media(max-width:430px) { .barra{padding:18px 2px}.barra>a{font-size:.8rem}.hero{border-radius:21px}.lista-servicios{grid-template-columns:1fr}.lista-servicios article{min-height:auto}.numero{margin-bottom:13px}.cabecera-bloque{display:block}.cabecera-bloque p{margin-top:8px}.dos-columnas{grid-template-columns:1fr}.valores{grid-template-columns:1fr 1fr;gap:6px}.valores li{padding:10px}.contacto{grid-template-columns:1fr}.bloque,.contacto-panel{border-radius:19px} }
+  @media(max-width:760px) { body{padding:0 14px 32px}.hero{grid-template-columns:1fr;padding:46px 8%;gap:30px}.hero-sello{width:130px;justify-self:start}.hero-sello strong{font-size:3rem}.hero-sello span{font-size:.56rem}.intro{grid-template-columns:1fr;gap:16px;padding:48px 2% 24px}.bloque{padding:25px 20px}.lista-servicios{grid-template-columns:repeat(2,1fr)}.lista-servicios article{min-height:175px}.situaciones{grid-template-columns:1fr}.ruta{grid-template-columns:1fr;gap:13px}.guia{grid-template-columns:1fr;padding:28px 22px}.valores{grid-template-columns:repeat(2,1fr)}.contacto-panel{grid-template-columns:1fr;padding:28px 22px}.contacto{grid-template-columns:1fr 1fr} }
+  @media(max-width:430px) { .barra{padding:18px 2px}.barra>a{font-size:.8rem}.hero{border-radius:21px}.lista-servicios{grid-template-columns:1fr}.lista-servicios article{min-height:auto}.numero{margin-bottom:13px}.cabecera-bloque{display:block}.cabecera-bloque p{margin-top:8px}.valores{grid-template-columns:1fr 1fr;gap:6px}.valores li{padding:10px}.contacto{grid-template-columns:1fr}.guia-lista{grid-template-columns:1fr}.bloque,.contacto-panel,.guia{border-radius:19px} }
   @media(prefers-reduced-motion:reduce) { html{scroll-behavior:auto} *,*:before,*:after{transition:none!important} }
 </style>
 </head>
@@ -84,11 +101,12 @@
 
     <section class="hero" id="inicio" aria-labelledby="titulo-principal">
       <div>
-        <p class="eyebrow">Contabilidad · Fiscal · Auditoría</p>
+        <p class="eyebrow">Acompañamiento contable para empresas</p>
         <h1 id="titulo-principal">Claridad para avanzar con confianza.</h1>
-        <p class="hero-copy">Acompañamos a las empresas con asesoría contable, revisión fiscal y auditoría, con criterio profesional y comunicación cercana.</p>
+        <p class="hero-copy">Asesoría contable, revisión contable, revisión fiscal y auditoría para pymes y empresas que necesitan entender mejor sus cifras.</p>
+        <p class="credencial">Más de 30 años de experiencia en el sector</p>
         <div class="acciones">
-          <a class="boton principal" href="mailto:maria.aubrey@atc-sas.com">Conversemos sobre tu empresa</a>
+          <a class="boton principal" href="https://wa.me/573144163649?text=Hola%2C%20quiero%20conocer%20los%20servicios%20de%20ATC%20para%20mi%20empresa.">Conversemos por WhatsApp</a>
           <a class="boton secundario" href="#servicios">Conoce los servicios <span aria-hidden="true">↓</span></a>
         </div>
       </div>
@@ -96,10 +114,19 @@
     </section>
 
     <section class="intro" aria-labelledby="acerca">
-      <div><p class="kicker">Nuestro enfoque</p><h2 id="acerca">Cifras claras.<br>Decisiones seguras.</h2></div>
+      <div><p class="kicker">Para pymes y empresas</p><h2 id="acerca">Cifras claras.<br>Decisiones seguras.</h2></div>
       <div class="intro-copy">
         <p>En ATC S.A.S. acompañamos a las empresas en la gestión y el control de su información contable y fiscal. Brindamos orientación profesional y revisiones rigurosas para apoyar decisiones informadas y el cumplimiento de sus responsabilidades.</p>
         <p>Trabajamos de manera cercana y confidencial, ajustando nuestro acompañamiento a las necesidades de cada organización.</p>
+      </div>
+    </section>
+
+    <section class="bloque" aria-labelledby="cuando-ayudamos">
+      <div class="cabecera-bloque"><div><p class="kicker">Acompañamiento a la medida</p><h2 id="cuando-ayudamos">¿En qué momento puede ayudarte ATC?</h2></div><p>Apoyo profesional para revisar la información contable y fiscal de tu empresa, según tus necesidades.</p></div>
+      <div class="situaciones">
+        <article><h3>Tu negocio está creciendo</h3><p>Quieres organizar mejor la información contable y contar con una base clara para conversar sobre tus decisiones.</p></article>
+        <article><h3>Necesitas una segunda mirada</h3><p>Buscas revisar registros, soportes o información fiscal e identificar puntos que merecen atención.</p></article>
+        <article><h3>Quieres evaluar tus procesos</h3><p>Necesitas una auditoría que ayude a entender cómo funcionan tus procesos y qué hallazgos conviene atender.</p></article>
       </div>
     </section>
 
@@ -129,15 +156,25 @@
       </div>
     </section>
 
-    <section class="dos-columnas identidad" aria-label="Misión y visión">
-        <article>
-          <h3>Misión</h3>
-          <p>Brindar asesoría y servicios de revisión contable y fiscal con rigor, confidencialidad y cercanía, contribuyendo a una gestión empresarial confiable.</p>
-        </article>
-        <article>
-          <h3>Visión</h3>
-          <p>Ser un aliado de confianza para las empresas, reconocido por la calidad técnica y el compromiso en cada servicio contable, fiscal y de auditoría.</p>
-        </article>
+    <section class="bloque" aria-labelledby="primer-paso">
+      <p class="kicker">Un primer paso sencillo</p>
+      <h2 id="primer-paso">Prepara una conversación contable más útil</h2>
+      <p style="max-width:70ch;margin-top:10px;color:#b9c8bd">No necesitas tener todos los documentos listos para iniciar. Estas ideas ayudan a explicar mejor lo que tu empresa necesita.</p>
+      <ol class="ruta">
+        <li><b>01</b><h3>Cuéntanos de tu empresa</h3><p>Su actividad, tamaño aproximado y qué te gustaría resolver.</p></li>
+        <li><b>02</b><h3>Define el tema</h3><p>Asesoría, revisión contable, revisión fiscal o auditoría.</p></li>
+        <li><b>03</b><h3>Comparte tu pregunta principal</h3><p>Describe qué necesitas entender o revisar.</p></li>
+      </ol>
+    </section>
+
+    <section class="guia" aria-labelledby="guia-titulo">
+      <div><p class="kicker">Recurso práctico</p><h2 id="guia-titulo">Lista rápida para hablar con tu contador</h2><p>Una guía breve para llegar con contexto y aprovechar mejor la conversación inicial.</p><a class="boton principal" style="margin-top:18px" href="https://wa.me/573144163649?text=Hola%2C%20me%20compartes%20orientaci%C3%B3n%20sobre%20asesor%C3%ADa%20contable%20para%20mi%20empresa%3F">Pedir orientación por WhatsApp</a></div>
+      <ul class="guia-lista">
+        <li>El periodo o asunto que quieres consultar</li>
+        <li>Las preguntas que necesitas resolver</li>
+        <li>Los informes que tienes disponibles</li>
+        <li>Las decisiones relacionadas con esa información</li>
+      </ul>
     </section>
 
     <section class="valores-panel" aria-labelledby="valores">
@@ -159,7 +196,7 @@
           </span>
           <div>
             <small>María Aubrey</small>
-            <a href="tel:+573144163649">314 416 3649</a>
+            <a href="https://wa.me/573144163649?text=Hola%2C%20quiero%20conocer%20los%20servicios%20de%20ATC%20para%20mi%20empresa.">WhatsApp · 314 416 3649</a>
           </div>
         </li>
         <li>
@@ -177,7 +214,7 @@
           </span>
           <div>
             <small>Kelly Ortegón</small>
-            <a href="tel:+573204261729">320 426 1729</a>
+            <a href="https://wa.me/573204261729?text=Hola%2C%20quiero%20conocer%20los%20servicios%20de%20ATC%20para%20mi%20empresa.">WhatsApp · 320 426 1729</a>
           </div>
         </li>
         <li>
