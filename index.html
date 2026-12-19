@@ -5,189 +5,130 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ATC S.A.S. | Asesoría y auditoría contable</title>
 <meta name="description" content="Asesoría contable, revisión contable, revisión fiscal y auditoría para empresas.">
+<meta name="theme-color" content="#102d26">
 <style>
-  :root {
-    --esmeralda: #0b6b4f;
-    --esmeralda-oscuro: #064e3b;
-    --esmeralda-claro: #d9efe6;
-    --fondo: #eef2f0;
-    --tarjeta: #ffffff;
-    --texto: #1b2a25;
-    --texto-suave: #5b6b65;
-    --borde: #d6dfdb;
-  }
-  * { box-sizing: border-box; margin: 0; }
-  body {
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-    background: var(--fondo);
-    color: var(--texto);
-    line-height: 1.5;
-    padding-bottom: 40px;
-  }
-  .contenedor { max-width: 800px; margin: 0 auto; padding: 0 12px; }
-
-  .tarjeta {
-    background: var(--tarjeta);
-    border: 1px solid var(--borde);
-    border-radius: 10px;
-    margin-top: 12px;
-    overflow: hidden;
-  }
-
-  /* Portada y perfil */
-  .portada {
-    height: 150px;
-    background: linear-gradient(135deg, var(--esmeralda-oscuro), var(--esmeralda));
-  }
-  .perfil { padding: 0 24px 24px; }
-  .avatar {
-    width: 112px; height: 112px;
-    border-radius: 50%;
-    background: var(--esmeralda-claro);
-    color: var(--esmeralda-oscuro);
-    border: 4px solid var(--tarjeta);
-    margin-top: -56px;
-    display: grid; place-items: center;
-    font-size: 40px; font-weight: 700;
-  }
-  h1 { font-size: 1.6rem; margin-top: 12px; line-height: 1.2; }
-  .titular { margin-top: 4px; color: var(--texto); }
-  .ubicacion { margin-top: 4px; font-size: .9rem; color: var(--texto-suave); }
-
-  .acciones { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
-  .boton {
-    display: inline-flex; align-items: center; gap: 8px;
-    padding: 8px 20px;
-    border-radius: 999px;
-    font-weight: 600; font-size: .95rem;
-    text-decoration: none;
-    border: 1px solid var(--esmeralda);
-    transition: background .15s, color .15s;
-  }
-  .boton.principal { background: var(--esmeralda); color: #fff; }
-  .boton.principal:hover { background: var(--esmeralda-oscuro); }
-  .boton.secundario { color: var(--esmeralda); background: transparent; }
-  .boton.secundario:hover { background: var(--esmeralda-claro); }
-  .boton:focus-visible, .contacto a:focus-visible {
-    outline: 3px solid #1aa37a; outline-offset: 2px;
-  }
-
-  /* Secciones */
-  .seccion { padding: 20px 24px 24px; }
-  h2 { font-size: 1.2rem; margin-bottom: 10px; }
-  .seccion p { color: var(--texto); max-width: 70ch; }
-  .seccion p + p { margin-top: 10px; }
-
-  .servicios { list-style: none; padding: 0; margin-top: 14px; display: flex; flex-wrap: wrap; gap: 8px; }
-  .servicios li {
-    background: var(--esmeralda-claro);
-    color: var(--esmeralda-oscuro);
-    border-radius: 999px;
-    padding: 4px 14px;
-    font-size: .9rem; font-weight: 500;
-  }
-
-  /* Servicios */
-  .lista-servicios { display: grid; gap: 12px; }
-  .lista-servicios article {
-    border: 1px solid var(--borde);
-    border-radius: 8px;
-    padding: 16px;
-  }
-  .lista-servicios h3 { font-size: 1.05rem; color: var(--esmeralda-oscuro); margin-bottom: 4px; }
-  .lista-servicios p { font-size: .95rem; color: var(--texto-suave); }
-
-  /* Valores */
-  .valores { list-style: none; padding: 0; display: grid; gap: 14px; }
-  .valores li { padding-left: 16px; border-left: 4px solid var(--esmeralda-claro); }
-  .valores strong { color: var(--esmeralda-oscuro); }
-  .valores span { display: block; color: var(--texto-suave); font-size: .95rem; }
-
-  /* Misión y visión */
-  .identidad { display: grid; gap: 20px; }
-  .identidad h3 { font-size: 1.05rem; color: var(--esmeralda-oscuro); margin-bottom: 6px; }
-  .identidad article { border-left: 4px solid var(--esmeralda); padding-left: 16px; }
-
-  /* Contacto */
-  .contacto { list-style: none; padding: 0; display: grid; gap: 16px; }
-  .contacto li { display: flex; gap: 14px; align-items: flex-start; }
-  .icono {
-    flex: none;
-    width: 40px; height: 40px;
-    border-radius: 50%;
-    background: var(--esmeralda-claro);
-    color: var(--esmeralda);
-    display: grid; place-items: center;
-  }
-  .icono svg { width: 20px; height: 20px; }
-  .contacto small { display: block; color: var(--texto-suave); font-size: .85rem; }
-  .contacto a { color: var(--esmeralda); font-weight: 600; text-decoration: none; word-break: break-word; }
-  .contacto a:hover { text-decoration: underline; }
-
-  footer { text-align: center; margin-top: 20px; font-size: .85rem; color: var(--texto-suave); }
-
-  @media (min-width: 640px) {
-    .portada { height: 200px; }
-    .perfil { padding: 0 32px 28px; }
-    .avatar { width: 144px; height: 144px; margin-top: -72px; font-size: 52px; }
-    h1 { font-size: 1.9rem; }
-    .seccion { padding: 24px 32px 28px; }
-    .contacto { grid-template-columns: 1fr 1fr; gap: 20px 24px; }
-  }
+  :root { color-scheme: light; --verde:#173c32; --verde-2:#245d4c; --menta:#d9e8dc; --lima:#d4e6a0; --fondo:#e8eee5; --superficie:#f4f5ee; --superficie-2:#e1e9df; --texto:#1d3029; --suave:#5e7068; --borde:#cbd7cd; }
+  * { box-sizing:border-box; margin:0; }
+  html { scroll-behavior:smooth; }
+  body { font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif; background:radial-gradient(ellipse at 85% 0%,#d8e4d5 0,transparent 35%),var(--fondo); color:var(--texto); line-height:1.65; padding:0 20px 42px; }
+  a { color:inherit; }
+  .contenedor { width:min(1080px,100%); margin:0 auto; }
+  .barra { display:flex; align-items:center; justify-content:space-between; padding:24px 4px; }
+  .marca { display:flex; align-items:center; gap:12px; color:var(--verde); font-weight:800; letter-spacing:.13em; font-size:.86rem; }
+  .marca-simbolo { display:grid; place-items:center; width:40px; height:40px; border-radius:13px; background:var(--verde); color:var(--lima); letter-spacing:-.08em; }
+  .barra a { text-decoration:none; font-size:.9rem; font-weight:700; color:var(--verde); }
+  .hero { position:relative; isolation:isolate; overflow:hidden; display:grid; grid-template-columns:1.5fr .7fr; align-items:center; gap:42px; padding:64px 7%; border-radius:28px; color:#f6f5ec; background:linear-gradient(125deg,#102d26,#245b49); box-shadow:0 24px 55px #173c3222; }
+  .hero:before,.hero:after { content:""; position:absolute; z-index:-1; border:1px solid #ffffff1c; border-radius:50%; }
+  .hero:before { width:420px; height:420px; right:-120px; top:-225px; box-shadow:0 0 0 34px #ffffff08,0 0 0 70px #ffffff06; }
+  .hero:after { width:200px; height:200px; right:9%; bottom:-150px; }
+  .eyebrow { color:var(--lima); font-size:.75rem; font-weight:800; letter-spacing:.19em; text-transform:uppercase; }
+  h1 { max-width:680px; margin-top:14px; font-family:Georgia,"Times New Roman",serif; font-size:clamp(2.6rem,6vw,4.6rem); font-weight:500; line-height:1.04; letter-spacing:-.045em; }
+  .hero-copy { margin-top:20px; max-width:550px; color:#e0e9e0; font-size:1.05rem; }
+  .acciones { display:flex; flex-wrap:wrap; gap:11px; margin-top:28px; }
+  .boton { display:inline-flex; align-items:center; justify-content:center; min-height:46px; padding:10px 19px; border:1px solid transparent; border-radius:999px; font-size:.9rem; font-weight:750; text-decoration:none; transition:transform .18s,background .18s; }
+  .boton:hover { transform:translateY(-2px); }
+  .boton.principal { background:var(--lima); color:var(--verde); }
+  .boton.principal:hover { background:#e2efbd; }
+  .boton.secundario { border-color:#ffffff5c; color:#fff; }
+  .boton.secundario:hover { background:#ffffff12; }
+  .hero-sello { justify-self:center; display:grid; place-items:center; width:min(220px,100%); aspect-ratio:1; border:1px solid #d4e6a066; border-radius:50%; color:var(--lima); text-align:center; box-shadow:0 0 0 16px #d4e6a012,0 0 0 34px #d4e6a00a; }
+  .hero-sello strong { display:block; font:500 clamp(3rem,7vw,5rem)/1 Georgia,serif; letter-spacing:-.08em; }
+  .hero-sello span { display:block; margin-top:12px; color:#e0e9e0; font-size:.68rem; font-weight:800; letter-spacing:.2em; text-transform:uppercase; }
+  .intro { display:grid; grid-template-columns:.62fr 1fr; gap:46px; align-items:start; padding:68px 4% 38px; }
+  .kicker { color:var(--verde-2); font-size:.72rem; font-weight:850; letter-spacing:.17em; text-transform:uppercase; }
+  h2 { margin-top:7px; color:var(--verde); font:500 clamp(1.8rem,3vw,2.45rem)/1.15 Georgia,"Times New Roman",serif; letter-spacing:-.025em; }
+  .intro-copy p { max-width:690px; color:#43584e; font-size:1rem; }
+  .intro-copy p+p { margin-top:12px; }
+  .bloque { margin-top:28px; padding:34px; border:1px solid #d5dfd4; border-radius:24px; background:linear-gradient(135deg,#f4f5ee,#e9eee5); }
+  .cabecera-bloque { display:flex; align-items:end; justify-content:space-between; gap:20px; margin-bottom:22px; }
+  .cabecera-bloque p { max-width:360px; color:var(--suave); font-size:.9rem; }
+  .lista-servicios { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; }
+  .lista-servicios article { min-height:190px; padding:21px 18px; border:1px solid #d2ddd1; border-radius:17px; background:#e4ebe1; transition:transform .18s,border-color .18s; }
+  .lista-servicios article:hover { transform:translateY(-4px); border-color:#96b49d; }
+  .numero { display:grid; place-items:center; width:34px; height:34px; margin-bottom:22px; border-radius:11px; background:var(--verde); color:var(--lima); font-size:.75rem; font-weight:800; }
+  .lista-servicios h3,.identidad h3 { margin-bottom:7px; color:var(--verde); font-size:1rem; }
+  .lista-servicios p,.identidad p { color:var(--suave); font-size:.87rem; line-height:1.6; }
+  .dos-columnas { display:grid; grid-template-columns:1fr 1fr; gap:18px; margin-top:28px; }
+  .identidad article,.valores-panel { padding:30px; border:1px solid #cbd8cd; border-radius:21px; background:var(--superficie-2); }
+  .identidad article { min-height:190px; }
+  .identidad h3 { display:flex; align-items:center; gap:10px; font-size:1.1rem; }
+  .identidad h3:before { content:""; width:20px; height:2px; background:#779b79; }
+  .valores-panel { margin-top:18px; background:#dbe5d8; }
+  .valores { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin-top:22px; padding:0; list-style:none; }
+  .valores li { padding:14px 14px 15px; border-left:2px solid #7c9c7c; }
+  .valores strong { display:block; color:var(--verde); font-size:.88rem; }
+  .valores span { display:block; margin-top:5px; color:var(--suave); font-size:.78rem; line-height:1.5; }
+  .contacto-panel { display:grid; grid-template-columns:.8fr 1.2fr; gap:34px; align-items:center; margin-top:28px; padding:36px; border-radius:24px; background:var(--verde); color:#f6f5ec; }
+  .contacto-panel h2 { color:#f6f5ec; }
+  .contacto-panel .kicker { color:var(--lima); }
+  .contacto-panel p { margin-top:10px; color:#d5e1d8; font-size:.92rem; }
+  .contacto { display:grid; grid-template-columns:1fr 1fr; gap:10px; padding:0; list-style:none; }
+  .contacto li { min-width:0; padding:14px 15px; border:1px solid #ffffff2a; border-radius:14px; background:#ffffff0b; }
+  .icono { display:none; }
+  .contacto small { display:block; margin-bottom:3px; color:#b8cdbd; font-size:.7rem; font-weight:750; letter-spacing:.07em; text-transform:uppercase; }
+  .contacto a { color:#f6f5ec; font-size:.84rem; font-weight:650; text-decoration:none; overflow-wrap:anywhere; }
+  .contacto a:hover { color:var(--lima); text-decoration:underline; }
+  a:focus-visible { outline:3px solid #9acb81; outline-offset:4px; }
+  footer { padding:26px 8px 0; color:#617168; text-align:center; font-size:.78rem; }
+  @media(max-width:760px) { body{padding:0 14px 32px}.hero{grid-template-columns:1fr;padding:46px 8%;gap:30px}.hero-sello{width:130px;justify-self:start}.hero-sello strong{font-size:3rem}.hero-sello span{font-size:.56rem}.intro{grid-template-columns:1fr;gap:16px;padding:48px 2% 24px}.bloque{padding:25px 20px}.lista-servicios{grid-template-columns:repeat(2,1fr)}.lista-servicios article{min-height:175px}.valores{grid-template-columns:repeat(2,1fr)}.contacto-panel{grid-template-columns:1fr;padding:28px 22px}.contacto{grid-template-columns:1fr 1fr} }
+  @media(max-width:430px) { .barra{padding:18px 2px}.barra>a{font-size:.8rem}.hero{border-radius:21px}.lista-servicios{grid-template-columns:1fr}.lista-servicios article{min-height:auto}.numero{margin-bottom:13px}.cabecera-bloque{display:block}.cabecera-bloque p{margin-top:8px}.dos-columnas{grid-template-columns:1fr}.valores{grid-template-columns:1fr 1fr;gap:6px}.valores li{padding:10px}.contacto{grid-template-columns:1fr}.bloque,.contacto-panel{border-radius:19px} }
+  @media(prefers-reduced-motion:reduce) { html{scroll-behavior:auto} *,*:before,*:after{transition:none!important} }
 </style>
 </head>
 <body>
   <main class="contenedor">
+    <header class="barra">
+      <a class="marca" href="#inicio" aria-label="ATC S.A.S., inicio"><span class="marca-simbolo">ATC</span><span>ATC S.A.S.</span></a>
+      <a href="#contacto">Hablemos de tu empresa <span aria-hidden="true">↗</span></a>
+    </header>
 
-    <!-- Perfil -->
-    <section class="tarjeta" aria-label="Perfil">
-      <div class="portada" role="img" aria-label="Portada"></div>
-      <div class="perfil">
-        <div class="avatar" aria-hidden="true">ATC</div>
-        <h1>ATC S.A.S.</h1>
-        <p class="titular">Acompañamiento contable y fiscal para tu empresa</p>
-        <p class="ubicacion">Colombia</p>
+    <section class="hero" id="inicio" aria-labelledby="titulo-principal">
+      <div>
+        <p class="eyebrow">Contabilidad · Fiscal · Auditoría</p>
+        <h1 id="titulo-principal">Claridad para avanzar con confianza.</h1>
+        <p class="hero-copy">Acompañamos a las empresas con asesoría contable, revisión fiscal y auditoría, con criterio profesional y comunicación cercana.</p>
         <div class="acciones">
-          <a class="boton principal" href="tel:+573144163649">Llamar a María</a>
-          <a class="boton secundario" href="mailto:maria.aubrey@atc-sas.com">Escribir a María</a>
+          <a class="boton principal" href="mailto:maria.aubrey@atc-sas.com">Conversemos sobre tu empresa</a>
+          <a class="boton secundario" href="#servicios">Conoce los servicios <span aria-hidden="true">↓</span></a>
         </div>
       </div>
+      <div class="hero-sello" aria-label="ATC, asesoría y auditoría"><div><strong>ATC</strong><span>Asesoría &amp; auditoría</span></div></div>
     </section>
 
-    <!-- Acerca de -->
-    <section class="tarjeta seccion" aria-labelledby="acerca">
-      <h2 id="acerca">A qué nos dedicamos</h2>
-      <p>En ATC S.A.S. acompañamos a las empresas en la gestión y el control de su información contable y fiscal. Brindamos orientación profesional y revisiones rigurosas para apoyar decisiones informadas y el cumplimiento de sus responsabilidades.</p>
-      <p>Trabajamos de manera cercana y confidencial, ajustando nuestro acompañamiento a las necesidades de cada organización.</p>
+    <section class="intro" aria-labelledby="acerca">
+      <div><p class="kicker">Nuestro enfoque</p><h2 id="acerca">Cifras claras.<br>Decisiones seguras.</h2></div>
+      <div class="intro-copy">
+        <p>En ATC S.A.S. acompañamos a las empresas en la gestión y el control de su información contable y fiscal. Brindamos orientación profesional y revisiones rigurosas para apoyar decisiones informadas y el cumplimiento de sus responsabilidades.</p>
+        <p>Trabajamos de manera cercana y confidencial, ajustando nuestro acompañamiento a las necesidades de cada organización.</p>
     </section>
 
-    <!-- Servicios -->
-    <section class="tarjeta seccion" aria-labelledby="servicios">
-      <h2 id="servicios">Servicios</h2>
+    <section class="bloque" aria-labelledby="servicios">
+      <div class="cabecera-bloque"><div><p class="kicker">Cómo podemos ayudarte</p><h2 id="servicios">Servicios profesionales</h2></div><p>Una mirada integral a la información y los procesos que respaldan tu negocio.</p></div>
       <div class="lista-servicios">
         <article>
+          <span class="numero">01</span>
           <h3>Asesoría contable</h3>
           <p>Orientación para organizar la información contable, atender consultas y fortalecer los procesos financieros de tu empresa.</p>
         </article>
         <article>
+          <span class="numero">02</span>
           <h3>Revisión contable</h3>
           <p>Revisamos registros y soportes contables para identificar inconsistencias y aportar mayor confiabilidad a la información.</p>
         </article>
         <article>
+          <span class="numero">03</span>
           <h3>Revisión fiscal</h3>
           <p>Evaluamos aspectos fiscales y declaraciones para ayudar a detectar riesgos y respaldar el cumplimiento tributario.</p>
         </article>
         <article>
+          <span class="numero">04</span>
           <h3>Auditoría</h3>
           <p>Realizamos una evaluación independiente y sistemática de procesos e información para ofrecer hallazgos claros y útiles.</p>
         </article>
       </div>
     </section>
 
-    <!-- Misión y visión -->
-    <section class="tarjeta seccion" aria-labelledby="identidad">
-      <h2 id="identidad">Misión y visión</h2>
-      <div class="identidad">
+    <section class="dos-columnas identidad" aria-label="Misión y visión">
         <article>
           <h3>Misión</h3>
           <p>Brindar asesoría y servicios de revisión contable y fiscal con rigor, confidencialidad y cercanía, contribuyendo a una gestión empresarial confiable.</p>
@@ -196,12 +137,10 @@
           <h3>Visión</h3>
           <p>Ser un aliado de confianza para las empresas, reconocido por la calidad técnica y el compromiso en cada servicio contable, fiscal y de auditoría.</p>
         </article>
-      </div>
     </section>
 
-    <!-- Valores -->
-    <section class="tarjeta seccion" aria-labelledby="valores">
-      <h2 id="valores">Valores</h2>
+    <section class="valores-panel" aria-labelledby="valores">
+      <p class="kicker">Lo que nos guía</p><h2 id="valores">Una relación basada en confianza</h2>
       <ul class="valores">
         <li><strong>Honestidad</strong><span>Hablamos claro y cumplimos lo que prometemos.</span></li>
         <li><strong>Confidencialidad</strong><span>Protegemos la información que nuestros clientes ponen en nuestras manos.</span></li>
@@ -210,9 +149,8 @@
       </ul>
     </section>
 
-    <!-- Contacto -->
-    <section class="tarjeta seccion" aria-labelledby="contacto">
-      <h2 id="contacto">Información de contacto</h2>
+    <section class="contacto-panel" id="contacto" aria-labelledby="titulo-contacto">
+      <div><p class="kicker">Estamos para acompañarte</p><h2 id="titulo-contacto">Hablemos de tus próximos pasos.</h2><p>Cuéntanos qué necesita tu empresa y nos pondremos en contacto.</p></div>
       <ul class="contacto">
         <li>
           <span class="icono" aria-hidden="true">
@@ -253,7 +191,7 @@
       </ul>
     </section>
 
-    <footer>© 2026 ATC S.A.S. Todos los derechos reservados.</footer>
+    <footer>© 2026 ATC S.A.S. · Asesoría contable, revisión fiscal y auditoría · Colombia</footer>
   </main>
 </body>
 </html>
